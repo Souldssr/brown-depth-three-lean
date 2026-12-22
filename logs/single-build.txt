@@ -1,0 +1,128 @@
+Standalone compile (UTC) 2026-12-21 21:57:57
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+structure BrownThree.OrdinaryResults (n : ℕ) : Prop
+number of parameters: 1
+fields:
+  BrownThree.OrdinaryResults.period_dimension : Module.finrank ℚ ↥(vp n) = countOS n
+  BrownThree.OrdinaryResults.bracket_injective : Function.Injective ⇑(bracket n)
+  BrownThree.OrdinaryResults.bracket_exact : BrownThree.inner n = (bracket n).range
+constructor:
+  BrownThree.OrdinaryResults.mk {n : ℕ} (period_dimension : Module.finrank ℚ ↥(vp n) = countOS n)
+    (bracket_injective : Function.Injective ⇑(bracket n)) (bracket_exact : BrownThree.inner n = (bracket n).range) :
+    OrdinaryResults n
+BrownThree.period_dimension (n : ℕ) : Module.finrank ℚ ↥(vp n) = countOS n
+BrownThree.bracket_injective (n : ℕ) : Function.Injective ⇑(bracket n)
+BrownThree.bracket_exact (n : ℕ) : BrownThree.inner n = (bracket n).range
+BrownThree.ordinary_results (n : ℕ) : OrdinaryResults n
+BrownThree.depth_three_kernel (n : ℕ) : (brownC n).vecMulLinear.ker = vp n ⊔ pv n ∧ Disjoint (vp n) (pv n)
+BrownThree.depth_three_rank_explicit (n : ℕ) :
+  ((brownC n).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+BrownThree.depth_three_original (n : ℕ) : (C₃ (2 * n + 9)).rank + 2 * countOS n = (n + 2).choose 2
+BrownThree.C₃_empty (N : ℕ) (h : N < 9 ∨ N % 2 = 0) : (C₃ N).rank = 0
+BrownThree.coefficientMatrix_eq (N : ℕ) : coefficientMatrix N = C₃ N
+BrownThree.brown_conjecture_explicit :
+  (PowerSeries.mk fun N => ↑(C₃ N).rank) =
+    (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) ^ 3 -
+      2 * (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) *
+        (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹)
+BrownThree.brown_ihara_coefficients :
+  (PowerSeries.mk fun N => ↑(coefficientMatrix N).rank) =
+    (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) ^ 3 -
+      2 * (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) *
+        (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹)
+structure BrownThree.Parts (M : ℕ) : Type
+number of parameters: 1
+fields:
+  BrownThree.Parts.a : ℕ
+  BrownThree.Parts.b : ℕ
+  BrownThree.Parts.c : ℕ
+  BrownThree.Parts.pos : 0 < self.a ∧ 0 < self.b ∧ 0 < self.c
+  BrownThree.Parts.total : self.a + self.b + self.c = M
+constructor:
+  BrownThree.Parts.mk {M : ℕ} (a b c : ℕ) (pos : 0 < a ∧ 0 < b ∧ 0 < c) (total : a + b + c = M) : Parts M
+def BrownThree.stepTwo : {R : Type} → [CommRing R] → ℕ → ℕ → R → R → R :=
+fun {R} [CommRing R] m₂ m₁ x y => (x ^ (2 * m₂) - (x - y) ^ (2 * m₂)) * y ^ (2 * m₁) + (y - x) ^ (2 * m₂) * x ^ (2 * m₁)
+def BrownThree.nested112 : {M : ℕ} → Parts M → Form3 :=
+fun {M} u =>
+  (MvPolynomial.X 0 ^ (2 * u.c) - (MvPolynomial.X 0 - MvPolynomial.X 1) ^ (2 * u.c)) *
+        stepTwo u.b u.a (MvPolynomial.X 1) (MvPolynomial.X 2) +
+      ((MvPolynomial.X 1 - MvPolynomial.X 0) ^ (2 * u.c) - (MvPolynomial.X 1 - MvPolynomial.X 2) ^ (2 * u.c)) *
+        stepTwo u.b u.a (MvPolynomial.X 0) (MvPolynomial.X 2) +
+    (MvPolynomial.X 2 - MvPolynomial.X 1) ^ (2 * u.c) * stepTwo u.b u.a (MvPolynomial.X 0) (MvPolynomial.X 1)
+def BrownThree.exponents : {M : ℕ} → Parts M → Fin 3 →₀ ℕ :=
+fun {M} v => Finsupp.equivFunOnFinite.symm ![2 * v.a, 2 * v.b, 2 * v.c]
+def BrownThree.brown112 : (M : ℕ) → Matrix (Parts M) (Parts M) ℚ :=
+fun M => Matrix.of fun u v => (nested112 u).coeff (exponents v)
+BrownThree.brown112_entry {n : ℕ} (u v : Idx n) :
+  brown112 (n + 3) ((positiveIndex n) u) ((positiveIndex n) v) = brownC n ((mirror n) u) v
+BrownThree.brown112_weight (M : ℕ) : (brown112 M).rank = (C₃ (2 * M + 3)).rank
+BrownThree.brown112_rank_explicit (n : ℕ) :
+  ((brown112 (n + 3)).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+BrownThree.brown112_depth_three :
+  (PowerSeries.X ^ 3 * evenSeq fun M => (brown112 M).rank) =
+    (PowerSeries.coeff 3)
+      ((1 - PowerSeries.C (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) * PowerSeries.X +
+            PowerSeries.C (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹) *
+              PowerSeries.X ^ 2).invOfUnit
+        1)
+'BrownThree.four_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.project_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.Triple.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.projected_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.matrix_as_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.mem_vp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.full_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.split_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.lie_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.full_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.rank_plus_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.Closed.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.Quad.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.nested_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.Kills.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.Y_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.inner_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.six_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.vp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.bracket_in_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.asForm_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.form_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.form_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.form_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.short_of_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.encode_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.short_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.periodic_tensor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.fixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.bracket_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.ordinary_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.period_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.bracket_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_three_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_three_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_three_rank_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.C₃_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.C₃_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.literal_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.coefficientMatrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_three_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown_conjecture_depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown_conjecture_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown_ihara_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_den_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.depth_three_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_rank_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownThree.brown112_depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standalone passed with all 56 axiom reports (UTC) 2026-12-21 21:58:57

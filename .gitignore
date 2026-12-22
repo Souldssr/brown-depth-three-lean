@@ -1,0 +1,12 @@
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.ndjson
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/

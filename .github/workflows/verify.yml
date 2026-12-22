@@ -1,0 +1,41 @@
+name: Verify the depth-three proof
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check release files and finite examples
+        run: |
+          sha256sum --check --quiet SHA256SUMS
+          python3 -B verify.py
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: "false"
+          build: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+      - name: Fetch the cache for the imported mathlib modules
+        shell: bash
+        run: |
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' Brown*.lean Spec/*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Compile the proof and the independent specification
+        run: lake build
+      - name: Check the signatures, axioms and standalone file
+        run: lake env python3 -B review/audit.py
+      - name: Replay from an empty kernel on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: lake env leanchecker -v --fresh Spec.Match

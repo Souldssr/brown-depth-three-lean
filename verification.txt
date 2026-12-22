@@ -1,0 +1,210 @@
+Brown 深度三矩阵秩公式  |  Lean 本地验证记录
+所有时间均为 UTC。完整的终端输出保存在 logs 目录，复验步骤见 README.md。
+
+结论
+  先前的 OrdinaryResults n 已对任意自然数 n 构造完成。
+  period_dimension、bracket_injective、bracket_exact 均无外部数学前提。
+  最终结果包括左核直和分解、各权重的有理秩和深度三生成函数。
+  额外的 Spec.Statement 从原文逐位置求和的 Ihara 作用单独定义矩阵。
+  Spec.Match 逐项证明矩阵一致，并在这个定义上证明同一秩公式。
+  验证范围为深度三矩阵。更高深度及动机空间的陈述不在本项目中。
+
+公理审计
+  BrownAudit 有 8 条完整类型校验和 56 条具名公理报告。
+  Spec.Match 另有 6 条具名公理报告。62 份报告及两个证明项导出的公理集合
+  均为 propext、Classical.choice、Quot.sound。没有新增公理或未完成证明。
+  各报告的 Lean 原始输出见 logs/verify-60.txt。
+
+1　全部 60 个模块的编译与类型
+
+  在全新输出目录执行 Verify.ps1 -Spec，Lean 将警告视为错误。
+  下面的输出摘自 logs/verify-60.txt。
+
+Clean verification started (UTC) 2026-12-21 22:14:28
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+All 56 named axiom reports passed.
+All 6 named axiom reports passed.
+Checked 60 module(s).
+Clean verification passed (UTC) 2026-12-21 22:29:47 in 919.5 s
+
+BrownThree.period_dimension (n : ℕ) : Module.finrank ℚ ↥(vp n) = countOS n
+BrownThree.bracket_injective (n : ℕ) : Function.Injective ⇑(bracket n)
+BrownThree.bracket_exact (n : ℕ) : BrownThree.inner n = (bracket n).range
+BrownThree.ordinary_results (n : ℕ) : OrdinaryResults n
+BrownThree.depth_three_kernel (n : ℕ) : (brownC n).vecMulLinear.ker = vp n ⊔ pv n ∧ Disjoint (vp n) (pv n)
+BrownThree.depth_three_rank_explicit (n : ℕ) :
+  ((brownC n).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+BrownThree.depth_three_original (n : ℕ) : (C₃ (2 * n + 9)).rank + 2 * countOS n = (n + 2).choose 2
+BrownThree.C₃_empty (N : ℕ) (h : N < 9 ∨ N % 2 = 0) : (C₃ N).rank = 0
+BrownThree.coefficientMatrix_eq (N : ℕ) : coefficientMatrix N = C₃ N
+BrownThree.brown_conjecture_explicit :
+  (PowerSeries.mk fun N => ↑(C₃ N).rank) =
+    (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) ^ 3 -
+      2 * (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) *
+        (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹)
+BrownThree.brown_ihara_coefficients :
+  (PowerSeries.mk fun N => ↑(coefficientMatrix N).rank) =
+    (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) ^ 3 -
+      2 * (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) *
+        (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹)
+
+BrownThree.brown112_entry {n : ℕ} (u v : Idx n) :
+  brown112 (n + 3) ((positiveIndex n) u) ((positiveIndex n) v) = brownC n ((mirror n) u) v
+BrownThree.brown112_weight (M : ℕ) : (brown112 M).rank = (C₃ (2 * M + 3)).rank
+BrownThree.brown112_rank_explicit (n : ℕ) :
+  ((brown112 (n + 3)).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+BrownThree.brown112_depth_three :
+  (PowerSeries.X ^ 3 * evenSeq fun M => (brown112 M).rank) =
+    (PowerSeries.coeff 3)
+      ((1 - PowerSeries.C (PowerSeries.X ^ 3 * (1 - PowerSeries.X ^ 2)⁻¹) * PowerSeries.X +
+            PowerSeries.C (PowerSeries.X ^ 12 * (1 - PowerSeries.X ^ 4)⁻¹ * (1 - PowerSeries.X ^ 6)⁻¹) *
+              PowerSeries.X ^ 2).invOfUnit
+        1)
+
+2　从 Brown §11 式 (11.2) 上方的求和式到矩阵与秩
+
+  Spec/Statement.lean 仅导入 mathlib。这里的 C₃ 以正整数组合的和 M 为指标，
+  上一节的 BrownThree.C₃ 以实际权重 N 为指标。二者的权重换算为 N = 2M + 3。
+  矩阵按行首尾互换后的逐项等式为 BrownThree.brown112_entry。
+  求和式与嵌套多项式之间的逐项等式为 BrownSpec.entry。
+
+def BrownSpec.ihara : {R : Type} → [CommRing R] → {d : ℕ} → ℕ → ((Fin d → R) → R) → (Fin (d + 1) → R) → R :=
+fun {R} [CommRing R] {d} m g x =>
+  ∑ i,
+    ((x i - if i = 0 then 0 else x (i - 1)) ^ (2 * m) - (x i - if i = Fin.last d then x i else x (i + 1)) ^ (2 * m)) *
+      g (x ∘ i.succAbove)
+def BrownSpec.polynomial : {M : ℕ} → Composition M → MvPolynomial (Fin 3) ℚ :=
+fun {M} u => ihara (↑(↑u 2)) (ihara ↑(↑u 1) fun x => x 0 ^ (2 * ↑(↑u 0))) MvPolynomial.X
+def BrownSpec.C₃ : (M : ℕ) → Matrix (Composition M) (Composition M) ℚ :=
+fun M => Matrix.of fun u v => (polynomial u).coeff (Finsupp.equivFunOnFinite.symm fun i => 2 * ↑(↑v i))
+def BrownSpec.depthThree : ℚ⟦X⟧ :=
+(coeff 3) ((1 - C (X ^ 3 * (1 - X ^ 2)⁻¹) * X + C (X ^ 12 * (1 - X ^ 4)⁻¹ * (1 - X ^ 6)⁻¹) * X ^ 2).invOfUnit 1)
+def BrownSpec.Claim : Prop :=
+(X ^ 3 * mk fun k => if k % 2 = 0 then ↑(C₃ (k / 2)).rank else 0) = depthThree
+BrownSpec.solved : Claim
+BrownSpec.weight (M : ℕ) : ↑(C₃ M).rank = (coeff (2 * M + 3)) depthThree
+BrownSpec.rank_explicit (n : ℕ) :
+  ((C₃ (n + 3)).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+
+'BrownSpec.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.rank_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3　内核重放与版本
+
+  主版本的 mathlib4 为 c55e6e786f49471c72fbddbec5415808896aec1e。
+  主证明逐模块重放 58 次，再从空内核重放 BrownAudit 及全部导入。
+  完整输出见 logs/main-4.35.txt。
+
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+replaying BrownAudit with --fresh
+Fresh kernel replay passed.
+Checked 58 module(s).
+Clean verification passed (UTC) 2026-12-21 22:27:54 in 2405 s
+
+  独立的两个模块也通过逐模块重放，见 logs/spec-4.35.txt。
+  Lake 环境中对 Spec.Match 从空内核重放，见 logs/lake-fresh.txt。
+
+Lake env leanchecker --fresh Spec.Match started (UTC) 2026-12-21 22:12:54
+replaying Spec.Match with --fresh
+Lake env leanchecker --fresh Spec.Match passed (UTC) 2026-12-21 22:22:36
+
+  交叉验证使用 mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612。
+  主证明从空内核重放，见 logs/main-4.34.txt。
+  两个独立核对模块逐模块重放，见 logs/spec-4.34.txt。
+
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+replaying BrownAudit with --fresh
+Fresh kernel replay passed.
+Checked 58 module(s).
+Clean verification passed (UTC) 2026-12-21 22:12:19 in 1430.8 s
+
+4　Lake 构建和单文件版
+
+  先在新项目副本运行 lake build BrownAudit，再加入两个独立核对模块运行 lake build。
+  使用 --packages=local.json 指向本地已有依赖。9 个 Git 提交号与清单逐项相符。
+  核对了 60 个源文件、三份项目配置和导出脚本的 SHA-256。
+  复验使用本地依赖缓存，联网获取步骤不在本次测试内。
+  两次输出按运行顺序收录在 logs/lake-build.txt。
+
+Build completed successfully (2937 jobs).
+Lake check passed (UTC) 2026-12-21 22:08:15
+Compared 60 Lean source files, 3 project configuration files and CheckExport.py by SHA-256.
+Build completed successfully (2940 jobs).
+Lake build passed (UTC) 2026-12-21 22:10:57
+
+  单文件版仅导入 mathlib。分别以 lean 和 lake env lean 独立编译。
+  详见 logs/single-build.txt 和 logs/lake-fresh.txt。
+
+Standalone compile (UTC) 2026-12-21 21:57:57
+Standalone passed with all 56 axiom reports (UTC) 2026-12-21 21:58:57
+Lake env standalone check started (UTC) 2026-12-21 22:12:09
+SHA256 9460B6515A5CE556FCD457A3971F68BF54A47270816E58198344B308461851C0
+Lake env standalone check passed (UTC) 2026-12-21 22:12:54
+
+5　导出证明项与传递依赖
+
+  两份 NDJSON 分别由单文件模块 BrownDepthThree 与 Lake 构建的 Spec.Match 导出。
+  检查程序逐个读取对应文件，每次检查前后比对哈希。前两个程序使用 Lean 内核的
+  两种构建，另四个程序使用工具链中其他检查实现。各程序的声明计数按其输出保留。
+  压缩包省去大型 NDJSON 和编译缓存。CheckExport.py 可从编译结果重新导出。
+  以下 SHA-256 对应本次运行的导出文件。不同构建中的私有声明名等可能影响哈希。
+
+logs/single-export.txt
+Exporting BrownDepthThree with 56 selected theorems and dependencies
+Export bytes 337405786
+Export SHA256 740b029ef7cdd3abef2c397571ddf9f2109d8a0c2e9ec341b98fead578335376
+Theorems present 56 of 56
+Exported axioms Classical.choice, Quot.sound, propext
+leanchecker: exit 0, 79.9 s
+leanchecker-paranoid: exit 0, 95.2 s
+lean4lean: exit 0, 106.0 s
+nanoda_bin: exit 0, 30.8 s
+con-leche: exit 0, 24.2 s
+con-ron: exit 0, 42.4 s
+All 6 export checks passed in 433.5 s.
+
+logs/spec-export.txt
+Exporting Spec.Match with 62 selected theorems and dependencies
+Export bytes 340657484
+Export SHA256 59a624fcfac16b70113c1f3ed8180ba4b11c19e99d0bd74876e1816f7ec9026f
+Theorems present 62 of 62
+Exported axioms Classical.choice, Quot.sound, propext
+leanchecker: exit 0, 81.1 s
+leanchecker-paranoid: exit 0, 97.4 s
+lean4lean: exit 0, 104.9 s
+nanoda_bin: exit 0, 36.9 s
+con-leche: exit 0, 24.1 s
+con-ron: exit 0, 42.1 s
+All 6 export checks passed in 440.8 s.
+
+6　独立有限检验和源码核对
+
+  verify.py 用 Python 整数运算检查多项式恒等式、矩阵元、秩、维数、包含和生成函数系数。
+  权重为 9 到 51 的全部 22 个奇数。逐项数据见 logs/finite.txt。
+  这些测试仅辅助核对定义。任意权重的证明由 Lean 给出。
+
+Project graph 58 reachable modules, topological order OK, 21 direct mathlib imports.
+Source lines 5487 explicit theorem/lemma declarations 370
+Audit examples 8 reports 56
+Standalone matches all 58 source sections exactly after stripping imports and disambiguating one private name.
+Additional spec modules 2, distinct named axiom reports 62. Independent statement imports only mathlib.
+Project Python scripts parse successfully.
+Toolchain and mathlib pins match the package manifest.
+README.md 71 links checked for local targets.
+Proof.zh.md 9 links checked for local targets.
+No proof placeholders, new axioms, unsafe definitions or native_decide found.
+
+7　文件一致性
+
+  SHA256SUMS 为本目录中除自身以外全部文件的 SHA-256 清单。
+  可在项目根目录执行 sha256sum -c SHA256SUMS。校验对象为解压时的原始文件。

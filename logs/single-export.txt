@@ -1,0 +1,28 @@
+Proof export and cross-checks started (UTC) 2026-12-21 22:10:49
+Exporting BrownDepthThree with 56 selected theorems and dependencies
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "470d5ce1400764999581fd26d5d72b00d990b0f4", "version": "4.35.0-rc3"}}
+Export bytes 337405786
+Export SHA256 740b029ef7cdd3abef2c397571ddf9f2109d8a0c2e9ec341b98fead578335376
+Theorems present 56 of 56
+Exported axioms Classical.choice, Quot.sound, propext
+Checking with leanchecker
+Lean default kernel accepts the solution
+leanchecker: exit 0, 79.9 s
+Checking with leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid: exit 0, 95.2 s
+Checking with lean4lean
+checked 48178 declarations
+lean4lean: exit 0, 106.0 s
+Checking with nanoda_bin
+nanoda_bin: exit 0, 30.8 s
+Checking with con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 48177 declarations (--verified)
+con-leche: exit 0, 24.2 s
+Checking with con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 48177 declarations (--verified)
+con-ron: exit 0, 42.4 s
+All 6 export checks passed in 433.5 s.
+Proof export and cross-checks passed (UTC) 2026-12-21 22:18:03

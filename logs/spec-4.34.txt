@@ -1,0 +1,33 @@
+Checking Spec.Statement (UTC) 2026-12-21 22:07:01
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Spec.Statement passed (UTC) 2026-12-21 22:07:14
+Checking Spec.Match (UTC) 2026-12-21 22:08:19
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+def BrownSpec.ihara : {R : Type} → [CommRing R] → {d : ℕ} → ℕ → ((Fin d → R) → R) → (Fin (d + 1) → R) → R :=
+fun {R} [CommRing R] {d} m g x =>
+  ∑ i,
+    ((x i - if i = 0 then 0 else x (i - 1)) ^ (2 * m) - (x i - if i = Fin.last d then x i else x (i + 1)) ^ (2 * m)) *
+      g (x ∘ i.succAbove)
+def BrownSpec.polynomial : {M : ℕ} → Composition M → MvPolynomial (Fin 3) ℚ :=
+fun {M} u => ihara (↑(↑u 2)) (ihara ↑(↑u 1) fun x => x 0 ^ (2 * ↑(↑u 0))) MvPolynomial.X
+def BrownSpec.C₃ : (M : ℕ) → Matrix (Composition M) (Composition M) ℚ :=
+fun M => Matrix.of fun u v => (polynomial u).coeff (Finsupp.equivFunOnFinite.symm fun i => 2 * ↑(↑v i))
+def BrownSpec.depthThree : ℚ⟦X⟧ :=
+(coeff 3) ((1 - C (X ^ 3 * (1 - X ^ 2)⁻¹) * X + C (X ^ 12 * (1 - X ^ 4)⁻¹ * (1 - X ^ 6)⁻¹) * X ^ 2).invOfUnit 1)
+def BrownSpec.Claim : Prop :=
+(X ^ 3 * mk fun k => if k % 2 = 0 then ↑(C₃ (k / 2)).rank else 0) = depthThree
+BrownSpec.solved : Claim
+BrownSpec.weight (M : ℕ) : ↑(C₃ M).rank = (coeff (2 * M + 3)) depthThree
+BrownSpec.rank_explicit (n : ℕ) :
+  ((C₃ (n + 3)).rank +
+      2 * ∑ b ∈ Finset.range (n + 1), ∑ c ∈ Finset.range (n + 1), if 2 * b + 3 * c + 3 ≤ n then 1 else 0) =
+    (n + 2).choose 2
+'BrownSpec.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrownSpec.rank_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Spec.Match
+replaying Spec.Statement
+Spec.Match passed including kernel replay of both spec modules (UTC) 2026-12-21 22:09:22

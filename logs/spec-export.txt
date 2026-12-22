@@ -1,0 +1,28 @@
+Lake proof export started (UTC) 2026-12-21 22:11:07
+Exporting Spec.Match with 62 selected theorems and dependencies
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "470d5ce1400764999581fd26d5d72b00d990b0f4", "version": "4.35.0-rc3"}}
+Export bytes 340657484
+Export SHA256 59a624fcfac16b70113c1f3ed8180ba4b11c19e99d0bd74876e1816f7ec9026f
+Theorems present 62 of 62
+Exported axioms Classical.choice, Quot.sound, propext
+Checking with leanchecker
+Lean default kernel accepts the solution
+leanchecker: exit 0, 81.1 s
+Checking with leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid: exit 0, 97.4 s
+Checking with lean4lean
+checked 48227 declarations
+lean4lean: exit 0, 104.9 s
+Checking with nanoda_bin
+nanoda_bin: exit 0, 36.9 s
+Checking with con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 48226 declarations (--verified)
+con-leche: exit 0, 24.1 s
+Checking with con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 48226 declarations (--verified)
+con-ron: exit 0, 42.1 s
+All 6 export checks passed in 440.8 s.
+Lake proof export passed (UTC) 2026-12-21 22:18:31

@@ -1,0 +1,8 @@
+Clean modular export of Spec.Match
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "470d5ce1400764999581fd26d5d72b00d990b0f4", "version": "4.35.0-rc3"}}
+Export bytes 340657484
+Export SHA256 59a624fcfac16b70113c1f3ed8180ba4b11c19e99d0bd74876e1816f7ec9026f
+Theorems present 62 of 62
+Exported axioms Classical.choice, Quot.sound, propext
+Archived modular export SHA256 59a624fcfac16b70113c1f3ed8180ba4b11c19e99d0bd74876e1816f7ec9026f
+Exact digest match: True

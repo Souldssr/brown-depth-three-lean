@@ -1,0 +1,26 @@
+Symbolic even-function tests passed for (6), (15), (16a), (17).
+weight   size   Q-rank  predicted     vp  image  inner   inclusion   expansion
+     9      1        1          1      0      0      0   contained   matched
+    11      3        3          3      0      0      0   contained   matched
+    13      6        6          6      0      0      0   contained   matched
+    15     10        8          8      1      1      1   contained   matched
+    17     15       13         13      1      1      1   contained   matched
+    19     21       17         17      2      2      2   contained   matched
+    21     28       22         22      3      3      3   contained   matched
+    23     36       28         28      4      4      4   contained   matched
+    25     45       35         35      5      5      5   contained   matched
+    27     55       41         41      7      7      7   contained   matched
+    29     66       50         50      8      8      8   contained   matched
+    31     78       58         58     10     10     10   contained   matched
+    33     91       67         67     12     12     12   contained   matched
+    35    105       77         77     14     14     14   contained   matched
+    37    120       88         88     16     16     16   contained   matched
+    39    136       98         98     19     19     19   contained   matched
+    41    153      111        111     21     21     21   contained   matched
+    43    171      123        123     24     24     24   contained   matched
+    45    190      136        136     27     27     27   contained   matched
+    47    210      150        150     30     30     30   contained   matched
+    49    231      165        165     33     33     33   contained   matched
+    51    253      179        179     37     37     37   contained   matched
+Brown (11.2) row reversal and depth-three series coefficients verified.
+Finite checks only. See the proof for the argument in all weights.
