@@ -2,13 +2,13 @@
 
 **中文** · [English](README.en.md) · [中文证明](Proof.zh.pdf) · [独立命题](Spec/Statement.lean) · [单文件版](single/BrownDepthThree.lean) · [复核报告](review/README.md)
 
-本项目用 Lean 4 证明了 **Brown 矩阵在深度三、所有权重下的有理秩公式**，并给出了左核的直和分解。令 $O(t)=t^3/(1-t^2)$，$S(t)=t^{12}/((1-t^4)(1-t^6))$，则
+本项目用 Lean 4 证明了 **Brown 矩阵在深度三、所有权重下的有理秩公式**，并给出了左核的直和分解。令 $`O(t)=t^3/(1-t^2)`$， $`S(t)=t^{12}/((1-t^4)(1-t^6))`$，则
 
-$$
-\sum_{N\ge 0}\operatorname{rank}_{\mathbb Q}(C_{N,3})t^N=O(t)^3-2O(t)S(t).
-$$
+```math
+\sum_{N\ge 0}\mathrm{rank}_{\mathbb{Q}}(C_{N,3})t^N=O(t)^3-2O(t)S(t).
+```
 
-这里采用实际权重 $N$。例如，权重 15 时有 10 行，左核的两个直和项各为一维，所以秩为 8。
+这里采用实际权重 $`N`$。例如，权重 15 时有 10 行，左核的两个直和项各为一维，所以秩为 8。
 
 矩阵见 [Brown §11 式 (11.2)](https://arxiv.org/pdf/1301.3053#page=31)。本文证明的是[式 (11.3) 之后的矩阵预测](https://arxiv.org/pdf/1301.3053#page=32)和 [Dietze、Manai、Nöbel、Wagner 猜想 1.2](https://arxiv.org/pdf/1708.07210#page=2) 中的矩阵部分在深度三的情形。动机空间的维数等式、一般多重 ζ 值的线性独立性以及更高深度均在本项目范围之外。这里不主张首证。
 
@@ -37,38 +37,41 @@ python3 -B verify.py
 | `bracket_injective` | `∀ n, Function.Injective (bracket n)` | [BrownInjection](BrownInjection.lean) |
 | `bracket_exact` | `∀ n, inner n = LinearMap.range (bracket n)` | [BrownComplete](BrownComplete.lean) |
 
-`ordinary_results : ∀ n, OrdinaryResults n` 给出三个字段的证明。`brown_formula`、`brown_period_kernel` 保留为条件引理。它们在 `depth_three_rank` 和 `depth_three_kernel` 中接收构造出的证明。最终的秩、核与生成函数定理都不要求调用方提供任何数学前提。这里的正合性指三重作用在李分量上的核等于括号映射的像。我们没有形式化动机空间 $D_3$ 的构造或向它的满射。
+`ordinary_results : ∀ n, OrdinaryResults n` 给出三个字段的证明。`brown_formula`、`brown_period_kernel` 保留为条件引理。它们在 `depth_three_rank` 和 `depth_three_kernel` 中接收构造出的证明。最终的秩、核与生成函数定理都不要求调用方提供任何数学前提。这里的正合性指三重作用在李分量上的核等于括号映射的像。我们没有形式化动机空间 $`D_3`$ 的构造或向它的满射。
 
-取 $N=2n+9$，$D_n=\#\{(b,c)\in\mathbb Z_{\ge0}^2:2b+3c+3\le n\}$。记 $P_n=(V\otimes P)_N$，$j(v\otimes p)=[v,p]$，$I_n$ 为未投影三重作用限制到三次李分量后的核。它们分别对应 `vp n`、`bracket n`、`inner n`。证明的关键是
+取 $`N=2n+9`$， $`D_n=\left|\lbrace (b,c)\in\mathbb{Z}_{\ge0}^2:2b+3c+3\le n\rbrace\right|`$。记 $`P_n=(V\otimes P)_N`$， $`j(v\otimes p)=[v,p]`$， $`I_n`$ 为未投影三重作用限制到三次李分量后的核。它们分别对应 `vp n`、`bracket n`、`inner n`。证明的关键是
 
-$$
+```math
 D_n\le \dim P_n=\dim j(P_n)\le\dim I_n\le D_n.
-$$
+```
 
-第一步用二元多项式的有理插值。第二步把 $j$ 的核中任一向量写成交错三元多项式，用两次周期方程证明它恒为零。最后两步先证明包含，再用对偶空间和多项式差分给出维数上界。等维包含给出正合性。
+第一步用二元多项式的有理插值。第二步把 $`j`$ 的核中任一向量写成交错三元多项式，用两次周期方程证明它恒为零。最后两步先证明包含，再用对偶空间和多项式差分给出维数上界。等维包含给出正合性。
 
-单射性证明见 [中文证明附录 B](Proof.zh.pdf#page=11) 和 [单位圆示意图](Circle.svg)。写 $f=(xyz)^2g$，取 $M$ 为 $f$ 在三个单位圆的直积上的模最大值。在最大点循环置换并调整符号后，$s=|x-y|^2\le1$ 且 $|x-y-z|\le1-s$。对 $g$ 逐变量用最大模原理，在闭单位多圆盘上得到 $|f(a,b,c)|\le |abc|^2 M$。若 $M>0$，第一次周期展开推出 $s\ge1/2$，第二次推出 $1\le 2(1+s)(1-s)^2\le3/4$。因此 $M=0$。
+单射性证明见 [中文证明附录 B](Proof.zh.pdf#page=11) 和 [单位圆示意图](Circle.svg)。写 $`f=(xyz)^2g`$，取 $`M`$ 为 $`f`$ 在三个单位圆的直积上的模最大值。在最大点循环置换并调整符号后， $`s=|x-y|^2\le1`$ 且 $`|x-y-z|\le1-s`$。对 $`g`$ 逐变量用最大模原理，在闭单位多圆盘上得到 $`|f(a,b,c)|\le |abc|^2 M`$。若 $`M>0`$，第一次周期展开推出 $`s\ge1/2`$，第二次推出 $`1\le 2(1+s)(1-s)^2\le3/4`$。因此 $`M=0`$。
 
 ## 最终定理与指标
 
 - `depth_three_kernel` 证明行向量右乘的核为 `vp n ⊔ pv n`，并给出两项的 `Disjoint` 证明。
-- `depth_three_original` 证明 $\operatorname{rank}_{\mathbb Q} C_{2n+9,3}+2D_n=\binom{n+2}{2}$。偶权重或 $N<9$ 时，`C₃_empty` 证明矩阵秩为零。
+- `depth_three_original` 证明 $`\mathrm{rank}_{\mathbb{Q}} C_{2n+9,3}+2D_n=\binom{n+2}{2}`$。偶权重或 $`N<9`$ 时，`C₃_empty` 证明矩阵秩为零。
 - `brown_conjecture_explicit` 和 `brown_ihara_coefficients` 分别从带符号的二项式和从两个 Ihara 插入多项式的系数定义给出同一生成函数。
-- `brown112_rank_explicit` 和 `brown112_depth_three` 直接使用 Brown 式 (11.2) 中嵌套多项式的系数。令 $O(t)=t^3/(1-t^2)$，$S(t)=t^{12}/((1-t^4)(1-t^6))$，有
+- `brown112_rank_explicit` 和 `brown112_depth_three` 直接使用 Brown 式 (11.2) 中嵌套多项式的系数。令 $`O(t)=t^3/(1-t^2)`$， $`S(t)=t^{12}/((1-t^4)(1-t^6))`$，有
 
-$$
-\sum_{M\ge0}\operatorname{rank}_{\mathbb Q} C^{\rm Br}_M\,t^{2M+3}
-=\sum_{N\ge0}\operatorname{rank}_{\mathbb Q} C_{N,3}\,t^N
-=[y^3]\frac{1}{1-O(t)y+S(t)y^2}=O(t)^3-2O(t)S(t).
-$$
+```math
+\begin{aligned}
+\sum_{M\ge0}\mathrm{rank}_{\mathbb{Q}} C^{\mathrm{Br}}_M\thinspace t^{2M+3}
+&=\sum_{N\ge0}\mathrm{rank}_{\mathbb{Q}} C_{N,3}\thinspace t^N\\
+&=[y^3]\frac{1}{1-O(t)y+S(t)y^2}\\
+&=O(t)^3-2O(t)S(t).
+\end{aligned}
+```
 
-`Idx n` 使用从零开始的三元组 $(a,b,c)$，其和为 $n$。`OddTriple N` 使用 $(2a+3,2b+3,2c+3)$。`Parts M` 使用三个正整数和 $M=n+3$。Brown 原文按最外层是第三项的顺序嵌套，故它与 [定义 2.2、2.3](https://arxiv.org/pdf/1708.07210#page=5) 的矩阵乘积写法还相差一次行指标的首尾互换。`brown112_entry` 逐项核对，`brown112_weight` 给出所有 $M$ 的等秩式。
+`Idx n` 使用从零开始的三元组 $`(a,b,c)`$，其和为 $`n`$。`OddTriple N` 使用 $`(2a+3,2b+3,2c+3)`$。`Parts M` 使用三个正整数和 $`M=n+3`$。Brown 原文按最外层是第三项的顺序嵌套，故它与 [定义 2.2、2.3](https://arxiv.org/pdf/1708.07210#page=5) 的矩阵乘积写法还相差一次行指标的首尾互换。`brown112_entry` 逐项核对，`brown112_weight` 给出所有 $`M`$ 的等秩式。
 
 ## 独立核对原式
 
-[Spec/Statement.lean](Spec/Statement.lean) 只导入 mathlib，独立定义正整数组合、Ihara 作用、嵌套多项式、矩阵和候选等式 `BrownSpec.Claim`。它严格按 [Brown 在式 (11.2) 上方的求和式](https://arxiv.org/pdf/1301.3053#page=31) 遍历位置 $i$，用 `Fin.succAbove` 依次略去第 $i$ 个变量。两端的约定是 $x_0=0$ 和 $x_{r+1}=x_r$。
+[Spec/Statement.lean](Spec/Statement.lean) 只导入 mathlib，独立定义正整数组合、Ihara 作用、嵌套多项式、矩阵和候选等式 `BrownSpec.Claim`。它严格按 [Brown 在式 (11.2) 上方的求和式](https://arxiv.org/pdf/1301.3053#page=31) 遍历位置 $`i`$，用 `Fin.succAbove` 依次略去第 $`i`$ 个变量。两端的约定是 $`x_0=0`$ 和 $`x_{r+1}=x_r`$。
 
-[Spec/Match.lean](Spec/Match.lean) 再导入主证明，通过正整数组合之间的显式双射，证明两份定义的嵌套多项式相等、各矩阵元相等和秩相等。`BrownSpec.solved` 证明 `Claim`。`BrownSpec.weight` 对每个 $M$ 给出该矩阵的秩等于深度三生成函数的 $t^{2M+3}$ 项系数，`BrownSpec.rank_explicit` 给出同一结论的有限求和形式。这两份文件为额外的核对模块，主证明不依赖它们。
+[Spec/Match.lean](Spec/Match.lean) 再导入主证明，通过正整数组合之间的显式双射，证明两份定义的嵌套多项式相等、各矩阵元相等和秩相等。`BrownSpec.solved` 证明 `Claim`。`BrownSpec.weight` 对每个 $`M`$ 给出该矩阵的秩等于深度三生成函数的 $`t^{2M+3}`$ 项系数，`BrownSpec.rank_explicit` 给出同一结论的有限求和形式。这两份文件为额外的核对模块，主证明不依赖它们。
 
 ## 源码导读
 
@@ -134,7 +137,7 @@ python.exe -B .\verify.py
 
 [Verify.ps1](Verify.ps1) 按依赖次序编译 58 个主模块，使用 `-DwarningAsError=true`。审计文件含 8 个带完整类型的 `example`，并对 56 条有名称的声明执行 `#print axioms`。`-Spec` 追加 2 个模块和 6 条公理报告。脚本核对名称和输出，允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。还可以在命令末尾加 `-Replay` 逐模块重放本地声明，或加 `-Fresh` 从空内核重放 `BrownAudit` 的整个导入图。与 `-Spec` 合用时，`-Fresh` 会再对 `Spec.Match` 重放一次。两种重放都使用 Lean 自身内核。
 
-[verify.py](verify.py) 独立使用 Python 整数运算，输出见[逐权重复算记录](logs/finite.txt)。它检查符号恒等式，对 $9,11,\ldots,51$ 的 22 个权重逐项比较三种构造，计算有理秩、三个空间的维数、像的包含关系以及二元级数的系数。有限测试用于排查定义和符号问题。
+[verify.py](verify.py) 独立使用 Python 整数运算，输出见[逐权重复算记录](logs/finite.txt)。它检查符号恒等式，对 $`9,11,\ldots,51`$ 的 22 个权重逐项比较三种构造，计算有理秩、三个空间的维数、像的包含关系以及二元级数的系数。有限测试用于排查定义和符号问题。
 
 ### 导出证明项并交叉检查
 

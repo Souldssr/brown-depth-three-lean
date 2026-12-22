@@ -2,15 +2,17 @@
 
 [中文](README.md) · **English** · [Specification](Spec/Statement.lean) · [Main theorems](BrownComplete.lean) · [Single file](single/BrownDepthThree.lean) · [Review](review/README.md)
 
-For every weight $N$, let $C_{N,3}$ be the matrix indexed by **ordered triples of odd integers at least 3** with sum $N$. This Lean 4 project proves the identity
+For every weight $`N`$, let $`C_{N,3}`$ be the matrix indexed by **ordered triples of odd integers at least 3** with sum $`N`$. This Lean 4 project proves the identity
 
-$$
-\sum_{N\ge0}\operatorname{rank}_{\mathbb Q}(C_{N,3})t^N
-= [y^3]\frac{1}{1-O(t)y+S(t)y^2}
-= O(t)^3-2O(t)S(t),
-$$
+```math
+\begin{aligned}
+\sum_{N\ge0}\mathrm{rank}_{\mathbb{Q}}(C_{N,3})t^N
+&= [y^3]\frac{1}{1-O(t)y+S(t)y^2}\\
+&= O(t)^3-2O(t)S(t),
+\end{aligned}
+```
 
-where $O(t)=t^3/(1-t^2)$ and $S(t)=t^{12}/((1-t^4)(1-t^6))$.
+where $`O(t)=t^3/(1-t^2)`$ and $`S(t)=t^{12}/((1-t^4)(1-t^6))`$.
 
 This is the depth-three matrix prediction after [Brown's equation (11.3)](https://arxiv.org/pdf/1301.3053#page=32), also the matrix part of [Dietze, Manai, Nöbel and Wagner, Conjecture 1.2](https://arxiv.org/pdf/1708.07210#page=2). The formalization covers the rational matrix problem. Higher depths, the construction of motivic spaces and numerical multiple zeta value independence lie outside its scope. We make no priority claim.
 
@@ -39,26 +41,26 @@ The [review report](review/README.md) distinguishes the clean rebuilds from the 
 
 ## What to inspect
 
-1. [Spec/Statement.lean](Spec/Statement.lean) imports only mathlib. It specifies the sum over omitted positions in [Brown's equation (11.2)](https://arxiv.org/pdf/1301.3053#page=31), forms the nested polynomial and takes its coefficients. Brown's positive parts sum to $M$, so their weight is **$N=2M+3$**.
+1. [Spec/Statement.lean](Spec/Statement.lean) imports only mathlib. It specifies the sum over omitted positions in [Brown's equation (11.2)](https://arxiv.org/pdf/1301.3053#page=31), forms the nested polynomial and takes its coefficients. Brown's positive parts sum to $`M`$, so their weight is **$`N=2M+3`$**.
 2. [Spec/Match.lean](Spec/Match.lean) proves the entry comparison and `BrownSpec.solved`. In the [matrix product convention](https://arxiv.org/pdf/1708.07210#page=5) the outermost insertion comes first. [BrownNested.lean](BrownNested.lean) reverses each row triple and leaves the column order unchanged.
 3. [BrownRank.lean](BrownRank.lean) proves that retaining just the monomials with three strictly positive even exponents preserves the kernel of the full triple action. The [boundary argument](BrownBoundary.lean) and [four-variable vanishing lemma](BrownTorus.lean) are central to the [projection proof](BrownProjection.lean).
-4. [BrownComplete.lean](BrownComplete.lean) proves `depth_three_kernel` for row vectors acting on the right by the matrix. With $V$ spanned by one letter of each odd weight at least 3 and $P$ the restricted even period polynomials, this **left kernel** is $(V\otimes P)_N\oplus(P\otimes V)_N$. The subspaces use coefficient coordinates, as characterized in [BrownSplit.lean](BrownSplit.lean). [The extra checks](review/Check.lean) also test membership on vectors in Brown's coordinates.
+4. [BrownComplete.lean](BrownComplete.lean) proves `depth_three_kernel` for row vectors acting on the right by the matrix. With $`V`$ spanned by one letter of each odd weight at least 3 and $`P`$ the restricted even period polynomials, this **left kernel** is $`(V\otimes P)_N\oplus(P\otimes V)_N`$. The subspaces use coefficient coordinates, as characterized in [BrownSplit.lean](BrownSplit.lean). [The extra checks](review/Check.lean) also test membership on vectors in Brown's coordinates.
 
-At $N=2n+9$ the rank is
+At $`N=2n+9`$ the rank is
 
-$$
-\binom{n+2}{2}-2\,\#\{(b,c)\in\mathbb Z_{\ge0}^{\,2}:2b+3c+3\le n\}.
-$$
+```math
+\binom{n+2}{2}-2\thinspace \left|\lbrace (b,c)\in\mathbb{Z}_{\ge0}^2:2b+3c+3\le n\rbrace\right|.
+```
 
 For example, weight 15 has ten rows and two independent relations, giving rank eight. For even weights and weights below nine the index set is empty.
 
 ## How the three intermediate results fit together
 
-Write $D_n$ for the lattice-point count above, $P_n=(V\otimes P)_N$ and $I_n$ for the kernel of the unprojected triple action on the degree-three Lie component. For $j(v\otimes p)=[v,p]$, the proof establishes
+Write $`D_n`$ for the lattice-point count above, $`P_n=(V\otimes P)_N`$ and $`I_n`$ for the kernel of the unprojected triple action on the degree-three Lie component. For $`j(v\otimes p)=[v,p]`$, the proof establishes
 
-$$
+```math
 D_n\leq\dim P_n=\dim j(P_n)\leq\dim I_n\leq D_n.
-$$
+```
 
 [Interpolation](BrownLower.lean) gives the first bound. [Injectivity](BrownInjection.lean) follows from two period expansions and a [maximum modulus estimate](BrownMaximum.lean). [Inclusion](BrownInclude.lean) and the [upper bound](BrownLie.lean) then force equality. This constructs all three fields of `OrdinaryResults` without an external theorem about period polynomials or motivic spaces.
 
