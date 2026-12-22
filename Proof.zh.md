@@ -212,7 +212,7 @@ $`t_1\pm t_2\pm t_3\pm t_4`$ 都整除 $`R`$，故它们的乘积 $`\Delta`$ 也
 
 ```math
 T=t_1t_2t_3t_4,\qquad
-J=\sum_i t_i^4-2\sum_{i<j}t_i^2t_j^2.
+J=\sum_i t_i^4-2\sum_{i < j}t_i^2t_j^2.
 ```
 
 把八个因子按负号个数的奇偶性分成两组，分别相乘得 $`J+8T`$ 与 $`J-8T`$。所以
