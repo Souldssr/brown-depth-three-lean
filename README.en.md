@@ -1,6 +1,6 @@
 # Brown's matrix rank formula in depth three
 
-[中文](README.md) · **English** · [Specification](Spec/Statement.lean) · [Main theorems](BrownComplete.lean) · [Single file](single/BrownDepthThree.lean) · [Review](review/README.md)
+[中文](README.md) · **English** · [Specification](Spec/Statement.lean) · [Main theorems](BrownComplete.lean) · [Single file](single/BrownDepthThree.lean) · [Review](review/README.md) · [MIT license](LICENSE)
 
 For every weight $`N`$, let $`C_{N,3}`$ be the matrix indexed by **ordered triples of odd integers at least 3** with sum $`N`$. This Lean 4 project proves the identity
 
