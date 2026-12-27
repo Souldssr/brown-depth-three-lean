@@ -1,6 +1,6 @@
 # Brown's matrix rank formula in depth three
 
-[中文](README.md) · **English** · [Specification](Spec/Statement.lean) · [Main theorems](BrownComplete.lean) · [Single file](single/BrownDepthThree.lean) · [Review](review/README.md) · [MIT license](LICENSE)
+[中文](README.md) · **English** · [Specification](Spec/Statement.lean) · [Main theorems](BrownComplete.lean) · [Single file](single/BrownDepthThree.lean) · [Review](review/README.md) · [Apache-2.0 license](LICENSE)
 
 For every weight $`N`$, let $`C_{N,3}`$ be the matrix indexed by **ordered triples of odd integers at least 3** with sum $`N`$. This Lean 4 project proves the identity
 
@@ -65,3 +65,9 @@ D_n\leq\dim P_n=\dim j(P_n)\leq\dim I_n\leq D_n.
 [Interpolation](BrownLower.lean) gives the first bound. [Injectivity](BrownInjection.lean) follows from two period expansions and a [maximum modulus estimate](BrownMaximum.lean). [Inclusion](BrownInclude.lean) and the [upper bound](BrownLie.lean) then force equality. This constructs all three fields of `OrdinaryResults` without an external theorem about period polynomials or motivic spaces.
 
 [Tasaka, Proposition 3.1](https://www.math.okayama-u.ac.jp/mjou/mjou64/_05_tasaka.pdf#page=7) gives the inclusion of the adjacent period relations in the left kernel. [Li, Proposition 7.4](https://arxiv.org/pdf/1710.06135#page=24) gives a conditional argument. [Ilin and Ono](https://arxiv.org/abs/2610.19309) study related ternary polynomials. The [Chinese exposition](Proof.zh.pdf) develops the proof used here, with [editable source](Proof.zh.md).
+
+## License
+
+Copyright 2026 Souldssr
+
+The code and documentation in this repository are licensed under the [Apache License 2.0](LICENSE) (`Apache-2.0`).

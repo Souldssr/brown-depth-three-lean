@@ -1,6 +1,6 @@
 # Brown 深度三矩阵秩公式的 Lean 证明
 
-**中文** · [English](README.en.md) · [中文证明](Proof.zh.pdf) · [独立命题](Spec/Statement.lean) · [单文件版](single/BrownDepthThree.lean) · [复核报告](review/README.md) · [MIT 许可证](LICENSE)
+**中文** · [English](README.en.md) · [中文证明](Proof.zh.pdf) · [独立命题](Spec/Statement.lean) · [单文件版](single/BrownDepthThree.lean) · [复核报告](review/README.md) · [Apache-2.0 许可证](LICENSE)
 
 本项目用 Lean 4 证明了 **Brown 矩阵在深度三、所有权重下的有理秩公式**，并给出了左核的直和分解。令 $`O(t)=t^3/(1-t^2)`$， $`S(t)=t^{12}/((1-t^4)(1-t^6))`$，则
 
@@ -186,3 +186,9 @@ try {
 python.exe -B -u .\CheckExport.py --lean-bin $bin --mathlib $math --build $one `
     --module BrownDepthThree --out $out
 ```
+
+## 许可证
+
+Copyright 2026 Souldssr
+
+本仓库的代码和文档采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。
