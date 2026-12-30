@@ -47,20 +47,20 @@ D_n\le \dim P_n=\dim j(P_n)\le\dim I_n\le D_n.
 
 第一步用二元多项式的有理插值。第二步把 $`j`$ 的核中任一向量写成交错三元多项式，用两次周期方程证明它恒为零。最后两步先证明包含，再用对偶空间和多项式差分给出维数上界。等维包含给出正合性。
 
-单射性证明见 [中文证明附录 B](Proof.zh.pdf#page=11) 和 [单位圆示意图](Circle.svg)。写 $`f=(xyz)^2g`$，取 $`M`$ 为 $`f`$ 在三个单位圆的直积上的模最大值。在最大点循环置换并调整符号后， $`s=|x-y|^2\le1`$ 且 $`|x-y-z|\le1-s`$。对 $`g`$ 逐变量用最大模原理，在闭单位多圆盘上得到 $`|f(a,b,c)|\le |abc|^2 M`$。若 $`M>0`$，第一次周期展开推出 $`s\ge1/2`$，第二次推出 $`1\le 2(1+s)(1-s)^2\le3/4`$。因此 $`M=0`$。
+单射性证明见 [中文证明附录 B](Proof.zh.pdf#page=11) 和 [单位圆示意图](Circle.svg)。写 $`f=(xyz)^2g`$，取 $`M`$ 为 $`f`$ 在三个单位圆的直积上的模最大值。在最大点循环置换并调整符号后， $`s=|x-y|^2\le1`$ 且 $`|x-y-z|\le1-s`$。对 $`g`$ 逐变量用最大模原理，在闭单位多圆盘上得到 $`|f(a,b,c)|\le |abc|^2 M`$。若 $`M\gt 0`$，第一次周期展开推出 $`s\ge1/2`$，第二次推出 $`1\le 2(1+s)(1-s)^2\le3/4`$。因此 $`M=0`$。
 
 ## 最终定理与指标
 
 - `depth_three_kernel` 证明行向量右乘的核为 `vp n ⊔ pv n`，并给出两项的 `Disjoint` 证明。
-- `depth_three_original` 证明 $`\mathrm{rank}_{\mathbb{Q}} C_{2n+9,3}+2D_n=\binom{n+2}{2}`$。偶权重或 $`N<9`$ 时，`C₃_empty` 证明矩阵秩为零。
+- `depth_three_original` 证明 $`\mathrm{rank}_{\mathbb{Q}} C_{2n+9,3}+2D_n=\binom{n+2}{2}`$。偶权重或 $`N\lt 9`$ 时，`C₃_empty` 证明矩阵秩为零。
 - `brown_conjecture_explicit` 和 `brown_ihara_coefficients` 分别从带符号的二项式和从两个 Ihara 插入多项式的系数定义给出同一生成函数。
 - `brown112_rank_explicit` 和 `brown112_depth_three` 直接使用 Brown 式 (11.2) 中嵌套多项式的系数。令 $`O(t)=t^3/(1-t^2)`$， $`S(t)=t^{12}/((1-t^4)(1-t^6))`$，有
 
 ```math
 \begin{aligned}
 \sum_{M\ge0}\mathrm{rank}_{\mathbb{Q}} C^{\mathrm{Br}}_M\thinspace t^{2M+3}
-&=\sum_{N\ge0}\mathrm{rank}_{\mathbb{Q}} C_{N,3}\thinspace t^N\\
-&=[y^3]\frac{1}{1-O(t)y+S(t)y^2}\\
+&=\sum_{N\ge0}\mathrm{rank}_{\mathbb{Q}} C_{N,3}\thinspace t^N\\[0pt]
+&=[y^3]\frac{1}{1-O(t)y+S(t)y^2}\\[0pt]
 &=O(t)^3-2O(t)S(t).
 \end{aligned}
 ```
@@ -186,6 +186,14 @@ try {
 python.exe -B -u .\CheckExport.py --lean-bin $bin --mathlib $math --build $one `
     --module BrownDepthThree --out $out
 ```
+
+## 来源与引用
+
+- **原题。** F. Brown 在 [§11 式 (11.2)，第 31 页](https://arxiv.org/pdf/1301.3053v2#page=31) 定义矩阵，在[式 (11.3) 后，第 32 页](https://arxiv.org/pdf/1301.3053v2#page=32)提出矩阵秩预测。[Dietze、Manai、Nöbel 与 Wagner 的猜想 1.2，第 2 页](https://arxiv.org/pdf/1708.07210v2#page=2)并列写出维数与秩。本项目证明其中深度三的有理矩阵秩公式。
+- **左核。** [Tasaka 命题 3.1，第 7 页](https://www.math.okayama-u.ac.jp/mjou/mjou64/_05_tasaka.pdf#page=7)给出周期关系的包含。[Li 命题 7.4，第 24 页](https://arxiv.org/pdf/1710.06135v4#page=24)以猜想 7.3 为前提。这里直接证明[左核分解](BrownComplete.lean)，[独立命题](Spec/Match.lean)的入口是 `BrownSpec.solved`。
+- **引用本项目。** [BibTeX](CITATIONS.bib) 区分中文研究稿和形式化软件。[CITATION.cff](CITATION.cff) 以项目名标识软件，Souldssr 为维护联系人。请附版本或提交号，引用代码时注明声明名。AI 参与复核、额外测试及发布材料整理，详见[复核报告](review/README.md)。
+
+[下载 v1.1.0 与校验值](https://github.com/Souldssr/brown-depth-three-lean/releases/tag/v1.1.0) · [GitHub 公式规范与推送前检查](GITHUB_MATH.md)
 
 ## 许可证
 

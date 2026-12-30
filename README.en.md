@@ -7,7 +7,7 @@ For every weight $`N`$, let $`C_{N,3}`$ be the matrix indexed by **ordered tripl
 ```math
 \begin{aligned}
 \sum_{N\ge0}\mathrm{rank}_{\mathbb{Q}}(C_{N,3})t^N
-&= [y^3]\frac{1}{1-O(t)y+S(t)y^2}\\
+&= [y^3]\frac{1}{1-O(t)y+S(t)y^2}\\[0pt]
 &= O(t)^3-2O(t)S(t),
 \end{aligned}
 ```
@@ -65,6 +65,13 @@ D_n\leq\dim P_n=\dim j(P_n)\leq\dim I_n\leq D_n.
 [Interpolation](BrownLower.lean) gives the first bound. [Injectivity](BrownInjection.lean) follows from two period expansions and a [maximum modulus estimate](BrownMaximum.lean). [Inclusion](BrownInclude.lean) and the [upper bound](BrownLie.lean) then force equality. This constructs all three fields of `OrdinaryResults` without an external theorem about period polynomials or motivic spaces.
 
 [Tasaka, Proposition 3.1](https://www.math.okayama-u.ac.jp/mjou/mjou64/_05_tasaka.pdf#page=7) gives the inclusion of the adjacent period relations in the left kernel. [Li, Proposition 7.4](https://arxiv.org/pdf/1710.06135#page=24) gives a conditional argument. [Ilin and Ono](https://arxiv.org/abs/2610.19309) study related ternary polynomials. The [Chinese exposition](Proof.zh.pdf) develops the proof used here, with [editable source](Proof.zh.md).
+
+## Sources and citation
+
+- **Matrix problem.** Brown defines the matrix in [§11, equation (11.2), p. 31](https://arxiv.org/pdf/1301.3053v2#page=31). The rank prediction follows [equation (11.3), p. 32](https://arxiv.org/pdf/1301.3053v2#page=32). [Dietze, Manai, Nöbel and Wagner, Conjecture 1.2, p. 2](https://arxiv.org/pdf/1708.07210v2#page=2) state both the dimension and the rank predictions. The Lean result covers the rational matrix rank in depth three.
+- **Proof and citation.** The [BibTeX entries](CITATIONS.bib) distinguish the Chinese manuscript from the software. [CITATION.cff](CITATION.cff) identifies the project and its maintainer Souldssr. Give the release or commit and the relevant declaration, such as [`BrownSpec.solved`](Spec/Match.lean). The [review report](review/README.md) describes AI assistance with the review, additional tests and release materials.
+
+[Download v1.1.0 and checksums](https://github.com/Souldssr/brown-depth-three-lean/releases/tag/v1.1.0) · [GitHub math and pre-push checks](GITHUB_MATH.md)
 
 ## License
 

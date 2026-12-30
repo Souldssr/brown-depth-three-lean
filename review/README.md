@@ -13,13 +13,13 @@
 | 检查点 | 可核对的依据 |
 |---|---|
 | 所求等式 | [Brown 第 32 页](https://arxiv.org/pdf/1301.3053#page=32)在式 (11.3) 后提出矩阵秩预测。该式本身写的是动机对象的维数。[Dietze 等人猜想 1.2](https://arxiv.org/pdf/1708.07210#page=2) 将矩阵秩和维数并列。这里取矩阵部分的深度三系数。 |
-| 行列索引 | [式 (11.2)](https://arxiv.org/pdf/1301.3053#page=31) 用和为 $M$ 的有序正整数三元组。实际权重为 $N=2M+3$，非空情形可写成 $M=n+3$。其他权重在 [BrownWeights](../BrownWeights.lean) 中证明为空。 |
-| 矩阵元 | [独立定义](../Spec/Statement.lean) 逐项省略位置 $i$，左右边界分别为 $0$ 和末变量，最外层为第三个指数。[逐项比较](../Spec/Match.lean#L63)及[反转行指标](../BrownNested.lean#L63)将其与[乘积约定](https://arxiv.org/pdf/1708.07210#page=5)对应。列顺序保持不变。 |
+| 行列索引 | [式 (11.2)](https://arxiv.org/pdf/1301.3053#page=31) 用和为 $`M`$ 的有序正整数三元组。实际权重为 $`N=2M+3`$，非空情形可写成 $`M=n+3`$。其他权重在 [BrownWeights](../BrownWeights.lean) 中证明为空。 |
+| 矩阵元 | [独立定义](../Spec/Statement.lean) 逐项省略位置 $`i`$，左右边界分别为 $`0`$ 和末变量，最外层为第三个指数。[逐项比较](../Spec/Match.lean#L63)及[反转行指标](../BrownNested.lean#L63)将其与[乘积约定](https://arxiv.org/pdf/1708.07210#page=5)对应。列顺序保持不变。 |
 | 额外关系 | [BrownRank](../BrownRank.lean#L89) 证明读取正偶系数前后的核相等。[BrownSplit](../BrownSplit.lean) 分离周期关系和李分量。[BrownComplete](../BrownComplete.lean#L20) 给出左核的和及相交为零。 |
 | 三条前提 | [BrownSqueeze](../BrownSqueeze.lean) 使用下界、上界和像包含。[BrownInjection](../BrownInjection.lean) 通过[两次周期展开](../BrownContract.lean)给出单射。[ordinary_results](../BrownComplete.lean#L11) 对每个自然数构造三条结论。 |
-| 任意权重 | [BrownSpec.solved](../Spec/Match.lean#L78) 证明形式幂级数恒等式。[逐权重结论](../Spec/Match.lean#L85) 对所有 $M$ 成立。[BrownDepth](../BrownDepth.lean) 证明分母与逆元相乘为 1，并算出深度三系数。 |
+| 任意权重 | [BrownSpec.solved](../Spec/Match.lean#L78) 证明形式幂级数恒等式。[逐权重结论](../Spec/Match.lean#L85) 对所有 $`M`$ 成立。[BrownDepth](../BrownDepth.lean) 证明分母与逆元相乘为 1，并算出深度三系数。 |
 
-额外的 [Check.lean](Check.lean) 只导入已完成的证明。第一个用例直接把独立定义的矩阵秩生成函数与 $O^3-2OS$ 比较。第二个用例对原矩阵坐标下的任意行向量 $r$，验证 $rC=0$ 当且仅当按行置换重排后的向量属于两个周期子空间之和。主证明不依赖这两个用例。
+额外的 [Check.lean](Check.lean) 只导入已完成的证明。第一个用例直接把独立定义的矩阵秩生成函数与 $`O^3-2OS`$ 比较。第二个用例对原矩阵坐标下的任意行向量 $`r`$，验证 $`rC=0`$ 当且仅当按行置换重排后的向量属于两个周期子空间之和。主证明不依赖这两个用例。
 
 ## 复验记录
 

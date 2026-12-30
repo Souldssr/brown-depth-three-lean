@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the software for the formalization. For the exposition, use the manuscript entry in CITATIONS.bib. Include the release or commit."
+type: software
+title: "Brown's matrix rank formula in depth three: Lean 4 proofs"
+authors:
+  - name: "Brown Depth Three Lean project"
+contact:
+  - name: "Souldssr"
+    website: "https://github.com/Souldssr"
+repository-code: "https://github.com/Souldssr/brown-depth-three-lean"
+url: "https://github.com/Souldssr/brown-depth-three-lean"
+version: "1.1.0"
+license: Apache-2.0
+abstract: "Rational rank of Brown's depth-three matrix at every weight and the direct-sum description of its left kernel. Includes an independent specification and a single-file version."
+keywords:
+  - Lean 4
+  - multiple zeta values
+  - period polynomials
+  - formal verification

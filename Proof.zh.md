@@ -32,7 +32,7 @@ p(x,y)+p(y-x,x)+p(-y,x-y)=0.
 \qquad (2)
 ```
 
-这正是深度三的矩阵秩猜想。下文逐个固定权重证明。偶权重及 $`N<9`$ 时矩阵为空。文献 [2] 已有相应上界。
+这正是深度三的矩阵秩猜想。下文逐个固定权重证明。偶权重及 $`N\lt 9`$ 时矩阵为空。文献 [2] 已有相应上界。
 
 证明分三步。
 
@@ -52,8 +52,8 @@ L_{ab}(x,y)=T_2(ab)=X_a(x)X_b(y)+X_a(x-y)(X_b(x)-X_b(y)).
 ```math
 \begin{aligned}
 T_3(abc)(x,y,z)
-={}&X_a(x)L_{bc}(y,z)\\
-&+X_a(x-y)(L_{bc}(x,z)-L_{bc}(y,z))\\
+={}&X_a(x)L_{bc}(y,z)\\[0pt]
+&+X_a(x-y)(L_{bc}(x,z)-L_{bc}(y,z))\\[0pt]
 &+X_a(y-z)(L_{bc}(x,y)-L_{bc}(x,z)).
 \end{aligned}
 \qquad (4)
@@ -64,8 +64,8 @@ $`\beta(i;s,t)=\binom{2i}{2t}-\binom{2i}{2s}`$，约定越界二项式系数为�
 
 ```math
 \begin{aligned}
-U_{ijk,abc}&=[i=a]\big([j=b]+\beta(j;b,c)\big),\\
-W_{ijk,abc}&=[i=a][j=b]+[k=c]\beta(i;a,b)+[j=a]\beta(i;b,c),\\
+U_{ijk,abc}&=[i=a]\big([j=b]+\beta(j;b,c)\big),\\[0pt]
+W_{ijk,abc}&=[i=a][j=b]+[k=c]\beta(i;a,b)+[j=a]\beta(i;b,c),\\[0pt]
 C_{N,3}&=UW,
 \end{aligned}
 ```
@@ -91,7 +91,7 @@ L(x,y)+L(y,x)=q(x,y)+q(y,x).
 
 ## 3　关键投影引理与换元
 
-**投影引理。** 设 $`f\in\mathbb{Q}[x,y,z]`$ 为总次 $`2d>0`$ 的齐次多项式。设 $`f`$ 和
+**投影引理。** 设 $`f\in\mathbb{Q}[x,y,z]`$ 为总次 $`2d\gt 0`$ 的齐次多项式。设 $`f`$ 和
 
 ```math
 f^\sharp(a,b,c)=f(a,a+b,a+b+c)
@@ -114,8 +114,8 @@ $`g(x,y,z)+g(y,x,z)+g(y,z,x)=0`$。与把 $`(x,y,z)`$ 换成 $`(z,y,x)`$ 的方�
 
 ```math
 \begin{aligned}
-f(x,y,z)&=H(y,x-z,x+z-y),\\
-G(u,v,w)&=H\left(\frac{u+v}{2},\frac{u-v}{2},w\right),\\
+f(x,y,z)&=H(y,x-z,x+z-y),\\[0pt]
+G(u,v,w)&=H\left(\frac{u+v}{2},\frac{u-v}{2},w\right),\\[0pt]
 f(x,y,z)&=G(x+y-z,-x+y+z,x-y+z).
 \end{aligned}
 \qquad (7)
@@ -167,7 +167,7 @@ D(x,y)=H(y,2x,y)=-\tfrac12 H(y,y,2x)=-\tfrac12G(2y,0,2x).
 ```math
 \begin{aligned}
 -2B(x,y)=E(x,0,y)
-&=\tfrac12\big(H(0,x-y,x+y)+H(0,x+y,x-y)\big)\\
+&=\tfrac12\big(H(0,x-y,x+y)+H(0,x+y,x-y)\big)\\[0pt]
 &=-\tfrac12 H(x-y,x+y,0)=-\tfrac12 G(2x,2y,0).
 \end{aligned}
 ```
@@ -212,7 +212,7 @@ $`t_1\pm t_2\pm t_3\pm t_4`$ 都整除 $`R`$，故它们的乘积 $`\Delta`$ 也
 
 ```math
 T=t_1t_2t_3t_4,\qquad
-J=\sum_i t_i^4-2\sum_{i < j}t_i^2t_j^2.
+J=\sum_i t_i^4-2\sum_{i \lt j}t_i^2t_j^2.
 ```
 
 把八个因子按负号个数的奇偶性分成两组，分别相乘得 $`J+8T`$ 与 $`J-8T`$。所以
@@ -277,7 +277,7 @@ R(u,v,w,t)=G(u,v,w)+G(u,v,t)+G(w,t,u)+G(w,t,v).
 $`P_0(s,t)+P_0(t,s)+P_0(s,0)+P_0(t,0)=0`$。
 记 $`\lambda(s)=P_0(s,0)`$。因此
 $`K(s,t)=P_0(s,t)+\lambda(t)`$ 反对称，且关于每个变量分别为偶。又由 (13) 取后两变量为零，得到
-$`2G(u,v,0)+G(0,0,u)+G(0,0,v)=0`$。取 $`v=0`$ 可知 $`G(0,0,u)=-2\lambda(u)`$，因为 $`d>0`$。故 $`G(u,v,0)=\lambda(u)+\lambda(v)`$。
+$`2G(u,v,0)+G(0,0,u)+G(0,0,v)=0`$。取 $`v=0`$ 可知 $`G(0,0,u)=-2\lambda(u)`$，因为 $`d\gt 0`$。故 $`G(u,v,0)=\lambda(u)+\lambda(v)`$。
 
 最后在 (13) 取 $`t=0`$，得到 $`G(u,v,w)=-\lambda(u)-\lambda(v)-P_0(w,u)-P_0(w,v)`$。代入 $`K`$ 的定义并用反对称性，即得
 
@@ -295,7 +295,7 @@ $`K(x+y,0)+K(x-y,0)=0`$。再取 $`y=0`$ 得 $`K(x,0)=0`$。
 q_a+q_b+q_c=0.
 ```
 
-因此 $`q_{a+b}=q_a+q_b`$（当 $`a+b\le d`$），故 $`q_j=jq_1`$。由 $`q_d=0`$ 及 $`d>0`$ 得 $`q_1=0`$。从而 $`K=0`$，由 (14)、(7) 得 $`f=0`$。投影引理证毕。
+因此 $`q_{a+b}=q_a+q_b`$（当 $`a+b\le d`$），故 $`q_j=jq_1`$。由 $`q_d=0`$ 及 $`d\gt 0`$ 得 $`q_1=0`$。从而 $`K=0`$，由 (14)、(7) 得 $`f=0`$。投影引理证毕。
 
 ## 7　把引理用于整个矩阵
 
@@ -361,8 +361,8 @@ $`J_{bc}(y-z,x-z)=-J_{bc}(y-x,z-x)`$。这避免了对一般多项式的 Ihara �
 
 ```math
 \begin{aligned}
-\dim(V\otimes P)_N &=[t^N]O(t)S(t),\\
-j\colon (V\otimes P)_N &\longrightarrow \mathrm{Lie}_3(V)_N\quad(\ker j=0),\\
+\dim(V\otimes P)_N &=[t^N]O(t)S(t),\\[0pt]
+j\colon (V\otimes P)_N &\longrightarrow \mathrm{Lie}_3(V)_N\quad(\ker j=0),\\[0pt]
 \ker\big(T_3|_{\mathrm{Lie}_3(V)_N}\big)&=j\big((V\otimes P)_N\big).
 \end{aligned}
 \qquad (18)
@@ -406,7 +406,7 @@ j\colon (V\otimes P)_N &\longrightarrow \mathrm{Lie}_3(V)_N\quad(\ker j=0),\\
 ```math
 \begin{aligned}
 P_n&=(V\otimes P)_N,&
-L_n&=\ker\delta\big|_{(V^{\otimes3})_N},\\
+L_n&=\ker\delta\big|_{(V^{\otimes3})_N},\\[0pt]
 Y_n&=T_3\big|_{L_n},&
 I_n&=\ker Y_n,\qquad
 D_n=[t^N]O(t)S(t).
@@ -425,7 +425,7 @@ D_n\le\dim P_n=\dim j(P_n)\le\dim I_n\le D_n.
 ```math
 \begin{aligned}
 T_3(\rho r)(x,y,z)
-={}&F_r(z,x,y)+F_r(x,y-x,z-x)\\
+={}&F_r(z,x,y)+F_r(x,y-x,z-x)\\[0pt]
 &+F_r(z,y-z,x-z).
 \end{aligned}
 ```
@@ -479,7 +479,7 @@ f(x,y,z)=f(x-y,y,z)+f(x,x-y,z).
 =2(1-A)(A-C)(A+B)\ge0.
 ```
 
-若 $`A<1`$，第二个因子为正。若 $`A=1`$，已有 $`d\ge0`$。两种情形均得 $`d\ge(1-A)(1+2A)`$。记 $`u=x-y`$、 $`s=|u|^2=2-2A`$、 $`v=u-z`$。所以
+若 $`A\lt 1`$，第二个因子为正。若 $`A=1`$，已有 $`d\ge0`$。两种情形均得 $`d\ge(1-A)(1+2A)`$。记 $`u=x-y`$、 $`s=|u|^2=2-2A`$、 $`v=u-z`$。所以
 
 ```math
 0\le s\le1,\qquad |v|^2=1+s-2d\le (1-s)^2.
@@ -488,7 +488,7 @@ f(x,y,z)=f(x-y,y,z)+f(x,x-y,z).
 
 ![单位圆上的两次作差](Circle.svg)
 
-**两次估计。** 若 $`M>0`$，用 (21a)、(21b) 一次，得 $`M\le 2sM`$，即 $`s\ge1/2`$。再用循环对称性，将右端两项分别写成 $`f(z,u,y)`$、 $`f(u,z,x)`$。对各项再用一次 (21a)，得到
+**两次估计。** 若 $`M\gt 0`$，用 (21a)、(21b) 一次，得 $`M\le 2sM`$，即 $`s\ge1/2`$。再用循环对称性，将右端两项分别写成 $`f(z,u,y)`$、 $`f(u,z,x)`$。对各项再用一次 (21a)，得到
 
 ```math
 f(x,y,z)=f(-v,u,y)+f(z,-v,y)+f(v,z,x)+f(u,v,x).
@@ -513,10 +513,10 @@ g(y,x)=-g(x,y),\qquad g(y-x,y)=-g(x,y).
 再检测 $`3,4,\ldots,m+2`$，其中 $`m=\lfloor k/3\rfloor`$。每个检测点 $`t`$ 若为根，就产生六个根。先取
 
 ```math
-t>2,\qquad 1-1/t\in(1/2,1),\qquad (1-1/t)^{-1}\in(1,2),
+t\gt 2,\qquad 1-1/t\in(1/2,1),\qquad (1-1/t)^{-1}\in(1,2),
 ```
 
-再对三者分别作 $`u\mapsto1-u`$。区间互不相交，每个变换都单射，故若所有检测值为零，至少有 $`6m+5>2k`$ 个互异根。于是 $`p=0`$，由齐次性和反对称性得 $`g=0`$。各检测值都是有理线性泛函，总数为 $`\sum_{k=2}^{n+2}\lfloor k/3\rfloor`$。因此
+再对三者分别作 $`u\mapsto1-u`$。区间互不相交，每个变换都单射，故若所有检测值为零，至少有 $`6m+5\gt 2k`$ 个互异根。于是 $`p=0`$，由齐次性和反对称性得 $`g=0`$。各检测值都是有理线性泛函，总数为 $`\sum_{k=2}^{n+2}\lfloor k/3\rfloor`$。因此
 
 ```math
 \dim P_n\ge\binom{n+2}2-A_n-\sum_{k=2}^{n+2}\lfloor k/3\rfloor=D_n.
@@ -530,7 +530,7 @@ t>2,\qquad 1-1/t\in(1/2,1),\qquad (1-1/t)^{-1}\in(1,2),
 
 ```math
 \begin{aligned}
- e(p)(x,y,z)&=p(y,x-z,x-y+z),\\
+ e(p)(x,y,z)&=p(y,x-z,x-y+z),\\[0pt]
  v(p)(x,y,z)&=p(x+y-z,-x+y+z,x-y+z).
 \end{aligned}
 \qquad (22)
@@ -576,7 +576,7 @@ q=v(a)+e(b),\qquad a,b\in\mathcal{B}.
 ```math
 \begin{aligned}
 Bw(\alpha,\beta,\gamma)
- &=\sum_{(u,v)}\big(w(\alpha,u,v)-w(\alpha,v,u)\big),\\
+ &=\sum_{(u,v)}\big(w(\alpha,u,v)-w(\alpha,v,u)\big),\\[0pt]
 Tw(\alpha,\beta,\gamma)
  &=\sum_{\mathrm{cyc}}\big(w(\alpha,\beta,\gamma)-w(\alpha,\gamma,\eta)\big).
 \end{aligned}
@@ -597,7 +597,7 @@ J_{jk}(v-u,v)=-J_{jk}(u,v).
 
 ```math
 \begin{aligned}
-\lambda_q(TBw)&=8E_q(x,y,z),\\
+\lambda_q(TBw)&=8E_q(x,y,z),\\[0pt]
 E_q(x,y,z)&=\sum_{(u,v)}\big(q(x,u,v)-q(x,v,u)\big),
 \end{aligned}
 ```
@@ -618,7 +618,7 @@ D(x,y+z,z)=D(x,-z,y)=-D(x,z,y)=D(x,y,z).
 
 ```math
 \begin{aligned}
- h(x,y,z)&=q(x,y,z)-q(y-x,y,z),\\
+ h(x,y,z)&=q(x,y,z)-q(y-x,y,z),\\[0pt]
  F(x,y,z)&=h(x,z,y)-h(x,z-y,-y).
 \end{aligned}
 ```
@@ -627,7 +627,7 @@ D(x,y+z,z)=D(x,-z,y)=-D(x,z,y)=D(x,y,z).
 
 ```math
 \begin{aligned}
- h(y-x,y,z)&=h(x,y,y-z)=-h(x,y,z),\\
+ h(y-x,y,z)&=h(x,y,y-z)=-h(x,y,z),\\[0pt]
  h(x,y,z)&=h(z,y,x)=h(-x,-y,-z).
 \end{aligned}
 \qquad (26)
@@ -637,7 +637,7 @@ D(x,y+z,z)=D(x,-z,y)=-D(x,z,y)=D(x,y,z).
 
 ```math
 \begin{aligned}
- F(x,y,z)-F(x+z,y,z)&=F(x,z,y)-F(x+y,z,y),\\
+ F(x,y,z)-F(x+z,y,z)&=F(x,z,y)-F(x+y,z,y),\\[0pt]
  F(x,y,z)-F(x,y,z+y)&=F(z,y,x)-F(z,y,x+y).
 \end{aligned}
 \qquad (27)
@@ -653,8 +653,8 @@ D(x,y,z)=H(x,y,z)+H(-x,y,z).
 
 ```math
 \begin{aligned}
- h(x+z,z,y)&=-h(-x,z,y),\\
- h(u,y-z,-z)&=-h(-u,z-y,-y),\\
+ h(x+z,z,y)&=-h(-x,z,y),\\[0pt]
+ h(u,y-z,-z)&=-h(-u,z-y,-y),\\[0pt]
  h(x+z,z-y,-y)&=h(x+y,y-z,-z).
 \end{aligned}
 ```
@@ -670,8 +670,8 @@ h(x,z-y,-y)=h(z,x+y,y)+h(y,z-x,-x).
 
 ```math
 \begin{aligned}
-q(x,z-y,-y)&=q(z,x+y,y),\\
-q(z-y-x,z-y,-y)&=q(z-x-y,z-x,-x),\\
+q(x,z-y,-y)&=q(z,x+y,y),\\[0pt]
+q(z-y-x,z-y,-y)&=q(z-x-y,z-x,-x),\\[0pt]
 q(x+y-z,x+y,y)&=q(y,z-x,-x).
 \end{aligned}
 ```
@@ -703,7 +703,7 @@ p(x,y,z)-p(z-x,y,z)=h(x,z,y).
 ```math
 \begin{aligned}
 R(x+y,y,z)-R(x,y,z)
-={}&-F(x,y,z)-F(z-x-y,y,z)\\
+={}&-F(x,y,z)-F(z-x-y,y,z)\\[0pt]
  &-h(x+y,z,y)+h(x,z,y).
 \end{aligned}
 ```
@@ -763,7 +763,7 @@ s(y-x,z-x,-x)=s(x-y,x,x-z)=s(y,x,z)=s(x,y,z).
 
 ```math
 \begin{aligned}
-a(x,y,z)&=s\big((x+z)/2,(x+y)/2,(y+z)/2\big)\\
+a(x,y,z)&=s\big((x+z)/2,(x+y)/2,(y+z)/2\big)\\[0pt]
 &=e^{-1}(s)\big((x+y)/2,(x-y)/2,z\big).
 \end{aligned}
 ```
@@ -797,8 +797,8 @@ a(x,y,z)&=s\big((x+z)/2,(x+y)/2,(y+z)/2\big)\\
 
 ```math
 \begin{aligned}
-E\left(n\mapsto\binom{n+2}{2}\right)&=(1-t^2)^{-3},\\
-E(n\mapsto\lfloor n/2\rfloor+1)&=(1-t^2)^{-1}(1-t^4)^{-1},\\
+E\left(n\mapsto\binom{n+2}{2}\right)&=(1-t^2)^{-3},\\[0pt]
+E(n\mapsto\lfloor n/2\rfloor+1)&=(1-t^2)^{-1}(1-t^4)^{-1},\\[0pt]
 E(D)&=t^6 E(B)
   =\frac{t^6}{(1-t^2)(1-t^4)(1-t^6)}.
 \end{aligned}
